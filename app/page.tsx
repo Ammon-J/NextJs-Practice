@@ -1,65 +1,80 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useState } from 'react';
+
+const gallery = {
+  images: [
+    { id: 1, src: "/aventador.jpg", alt: 'Lamborghini Aventador', orientation: "horizontal" },
+    { id: 2, src: "/cars-on-street.jpg", alt: 'Cars on street', orientation: "horizontal" },
+    { id: 3, src: "/cuntach.jpg", alt: 'Lamborghini Countach', orientation: "vertical" },
+    { id: 4, src: "/huracan.jpg", alt: 'Lamborghini Huracan', orientation: "horizontal" },
+    { id: 5, src: "/svg-back.jpg", alt: 'SVG Background', orientation: "horizontal" },
+  ]
+};
+
+export default function ImageCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev === gallery.images.length - 1 ? 0 : prev + 1));
+  };
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev === 0 ? gallery.images.length - 1 : prev - 1));
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', width: '100%' }}>
+      <div 
+        style={{ 
+          position: 'relative', 
+          width: '100%', 
+          aspectRatio: '16 / 9', 
+          backgroundColor: '#f5f5f5', 
+          borderRadius: '8px', 
+          overflow: 'hidden',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}
+      >
+        {/* Main Image */}
+        <img
+          src={gallery.images[currentIndex].src}
+          alt={gallery.images[currentIndex].alt}
+          style={{ 
+            objectFit: gallery.images[currentIndex].orientation === "vertical" ? "contain" : "cover",
+            width: "100%",
+            height: "100%"
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+        {/* Navigation Arrows */}
+        <div 
+          style={{ 
+            position: 'absolute', 
+            width: '100%', 
+            height: '100%', 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            alignItems: 'center', 
+            padding: '16px'
+          }}
+        >
+          <button onClick={prevSlide} style={{ background: 'rgba(0,0,0,0.5)', color: 'white', border: 'none', borderRadius: '50%', width: '40px', height: '40px' }}>&lt;</button>
+          <button onClick={nextSlide} style={{ background: 'rgba(0,0,0,0.5)', color: 'white', border: 'none', borderRadius: '50%', width: '40px', height: '40px' }}>&gt;</button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+
+      {/* Caption and Counter */}
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <p style={{ fontWeight: 'bold', margin: 0 }}>
+          {gallery.images[currentIndex].alt}
+        </p>
+        <p style={{ fontSize: '14px', color: '#666', margin: 0 }}>
+          {currentIndex + 1} / {gallery.images.length}
+        </p>
+      </div>
     </div>
   );
 }
